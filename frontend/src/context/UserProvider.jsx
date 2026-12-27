@@ -32,15 +32,15 @@ const UserProvider = ({ children }) => {
 
             console.log("User Profile API Response:", data);
 
-            if (!data?.user) {
+            if (!data?.data) {
                 console.error("User data not found:", data);
                 setuserdata(null);
                 return null;
             }
 
-            setuserdata(data.user);
+            setuserdata(data.data);
 
-            return data.user;
+            return data.data;
 
         } catch (error) {
             console.error(
