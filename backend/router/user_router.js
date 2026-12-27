@@ -8,6 +8,6 @@ const userrouter=express();
 userrouter.post("/register",register);
 userrouter.post("/login",login);
 userrouter.get("/logout",authentication,logout)
-userrouter.get("/getmyprofile",authentication,getmyprofile);
+userrouter.get("/getmyprofile",getmyprofile);
 userrouter.get("/fetchproductdata",getproductdata);
 export default userrouter;

@@ -31,7 +31,7 @@ const AddDevice = () => {
             formdata.append("productRating", productRating)
 
             const data = await axios.post(
-                "http://localhost:3000/api/admin/createproduct",
+                "https://e-com-mobile-app.onrender.com/api/admin/createproduct",
                 formdata,
                 {
                     withCredentials: true

@@ -1,40 +1,40 @@
+
 import React, { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import axios from "axios";
-import { useAuth } from "../context/AuthProvider";
 import { useUser } from "../context/UserProvider";
 import Navbar from "../component/navbar";
 
 const Profile = () => {
-    const { role, authLoading, refreshAuth } = useAuth();
-    const { userdata } = useUser();
+    const {
+        userdata,
+        userLoading,
+        logoutUser
+    } = useUser();
 
     const navigate = useNavigate();
+
     const [loggingOut, setLoggingOut] = useState(false);
 
-const handleLogout = async () => {
-    try {
-        setLoggingOut(true);
+    // LOGOUT FUNCTION
+    const handleLogout = async () => {
+        try {
+            setLoggingOut(true);
 
-        await axios.get(
-            "http://localhost:3000/api/user/logout",
-            { withCredentials: true }
-        );
+            const result = await logoutUser();
 
-        await refreshAuth();
-        navigate("/authprofile", { replace: true });
+            if (result) {
+                navigate("/authprofile", { replace: true });
+            }
 
-    } catch (error) {
-        console.error(
-            "Logout Error:",
-            error.response?.data || error.message
-        );
-    } finally {
-        setLoggingOut(false);
-    }
-};
+        } catch (error) {
+            console.error("Logout Error:", error.message);
+        } finally {
+            setLoggingOut(false);
+        }
+    };
 
-    if (authLoading) {
+    // PROFILE LOADING
+    if (userLoading) {
         return (
             <div className="min-h-screen flex items-center justify-center">
                 Loading Profile...
@@ -42,13 +42,9 @@ const handleLogout = async () => {
         );
     }
 
-    if (role !== "user") {
-        return (
-            <Navigate
-                to={role === "admin" ? "/admin/dashboard" : "/authprofile"}
-                replace
-            />
-        );
+    // USER NOT AUTHENTICATED
+    if (!userdata) {
+        return <Navigate to="/authprofile" replace />;
     }
 
     return (
@@ -62,7 +58,7 @@ const handleLogout = async () => {
                     <div className="bg-slate-900 p-10 text-center">
 
                         <div className="w-24 h-24 mx-auto rounded-full bg-blue-600 text-white flex items-center justify-center text-4xl font-bold">
-                            {userdata?.name?.charAt(0).toUpperCase()}
+                            {userdata?.name?.charAt(0)?.toUpperCase()}
                         </div>
 
                         <h1 className="text-2xl font-bold text-white mt-4">
@@ -87,6 +83,7 @@ const handleLogout = async () => {
                                 <p className="text-sm text-gray-500">
                                     Full Name
                                 </p>
+
                                 <h3 className="font-semibold text-gray-800 mt-1">
                                     {userdata?.name}
                                 </h3>
@@ -96,6 +93,7 @@ const handleLogout = async () => {
                                 <p className="text-sm text-gray-500">
                                     Email Address
                                 </p>
+
                                 <h3 className="font-semibold text-gray-800 mt-1">
                                     {userdata?.email}
                                 </h3>
@@ -105,6 +103,7 @@ const handleLogout = async () => {
                                 <p className="text-sm text-gray-500">
                                     User ID
                                 </p>
+
                                 <h3 className="font-semibold text-gray-800 mt-1 break-all">
                                     {userdata?._id}
                                 </h3>

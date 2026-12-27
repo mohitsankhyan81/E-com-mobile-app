@@ -8,78 +8,126 @@ import {
 
 export const userContext = createContext();
 
+const API = "https://e-com-mobile-app.onrender.com";
+
 const UserProvider = ({ children }) => {
     const [productdata, setproductdata] = useState(null);
     const [notificationdata, setnotificationdata] = useState(null);
     const [userdata, setuserdata] = useState(null);
-    const [loading, setloading] = useState(true);
 
-    // User profile fetch
+    const [loading, setloading] = useState(true);
+    const [userLoading, setuserLoading] = useState(true);
+
+    // USER PROFILE VERIFICATION
     const refreshUser = async () => {
+        setuserLoading(true);
+
         try {
             const { data } = await axios.get(
-                "http://localhost:3000/api/user/getmyprofile",
-                { withCredentials: true }
+                `${API}/api/user/getmyprofile`,
+                {
+                    withCredentials: true
+                }
             );
 
-            console.log("Complete API Response:", data);
+            console.log("User Profile API Response:", data);
+
+            if (!data?.user) {
+                console.error("User data not found:", data);
+                setuserdata(null);
+                return null;
+            }
+
             setuserdata(data.user);
 
             return data.user;
+
         } catch (error) {
-            setuserdata(null);
-            console.log(
-                "User Fetch Error:",
+            console.error(
+                "User Profile Verification Error:",
+                error.response?.status,
                 error.response?.data || error.message
             );
 
+            setuserdata(null);
             return null;
+
+        } finally {
+            setuserLoading(false);
+        }
+    };
+
+    // LOGOUT
+    const logoutUser = async () => {
+        try {
+            await axios.get(
+                `${API}/api/user/logout`,
+                {
+                    withCredentials: true
+                }
+            );
+
+            setuserdata(null);
+
+            return true;
+
+        } catch (error) {
+            console.error(
+                "User Logout Error:",
+                error.response?.data || error.message
+            );
+
+            return false;
         }
     };
 
     useEffect(() => {
-        // Existing product API - preserved
         const fetchproductdata = async () => {
             try {
                 const { data } = await axios.get(
-                    "http://localhost:3000/api/user/fetchproductdata",
-                    { withCredentials: true }
+                    `${API}/api/user/fetchproductdata`,
+                    {
+                        withCredentials: true
+                    }
                 );
 
-                console.log(data);
                 setproductdata(data);
+
             } catch (error) {
+                console.error("Product Fetch Error:", error.message);
                 setproductdata(null);
-                console.log("Error in fetching product data");
             }
         };
 
-        // Existing notification API - preserved
         const fetchnotificationdata = async () => {
             try {
                 const { data } = await axios.get(
-                    "http://localhost:3000/api/notify/getallnotification",
-                    { withCredentials: true }
+                    `${API}/api/notify/getallnotification`,
+                    {
+                        withCredentials: true
+                    }
                 );
 
-                console.log(data.data);
                 setnotificationdata(data.data);
+
             } catch (error) {
+                console.error("Notification Fetch Error:", error.message);
                 setnotificationdata(null);
-                console.log("Error in fetching notification data");
             }
         };
 
         const initialize = async () => {
             setloading(true);
 
-            await Promise.all([
-                fetchproductdata(),
-                fetchnotificationdata(),
-                refreshUser()
-            ]);
-
-            setloading(false);
+            try {
+                await Promise.all([
+                    fetchproductdata(),
+                    fetchnotificationdata(),
+                    refreshUser()
+                ]);
+            } finally {
+                setloading(false);
+            }
         };
 
         initialize();
@@ -89,10 +137,16 @@ const UserProvider = ({ children }) => {
         <userContext.Provider
             value={{
                 userdata,
+                setuserdata,
+
                 productdata,
                 notificationdata,
+
                 loading,
-                refreshUser
+                userLoading,
+
+                refreshUser,
+                logoutUser
             }}
         >
             {children}

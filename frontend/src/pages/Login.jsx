@@ -1,7 +1,8 @@
+
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate, Link } from "react-router-dom";
-import { useAuth } from "../context/AuthProvider";
+import { useUser } from "../context/UserProvider";
 import heroImage from "../assets/as.jpg";
 import Footer from "../component/Footer";
 
@@ -12,34 +13,54 @@ const Login = () => {
     const [error, setError] = useState("");
 
     const navigate = useNavigate();
-    const { refreshAuth } = useAuth();
+    const { refreshUser } = useUser();
 
     const handlelogin = async (e) => {
         e.preventDefault();
+
         setLoading(true);
         setError("");
 
         try {
-            await axios.post(
-                "http://localhost:3000/api/user/login",
-                { email, password },
-                { withCredentials: true }
+            // Step 1: User Login
+            const response = await axios.post(
+                "https://e-com-mobile-app.onrender.com/api/user/login",
+                {
+                    email,
+                    password
+                },
+                {
+                    withCredentials: true
+                }
             );
 
-            const verifiedRole = await refreshAuth("user");
+            console.log("Login Response:", response.data);
 
-            if (verifiedRole === "user") {
+            // Step 2: Verify User Profile
+            const verifiedUser = await refreshUser();
+
+            console.log("Verified User:", verifiedUser);
+
+            // Step 3: Redirect
+            if (verifiedUser) {
                 navigate("/profile", { replace: true });
             } else {
-                setError("User profile verification failed. Please login again.");
+                setError(
+                    "Login successful, but profile verification failed. Please check your session."
+                );
             }
 
         } catch (error) {
-            console.log(error.response?.data || error.message);
+            console.error(
+                "Login Error:",
+                error.response?.data || error.message
+            );
+
             setError(
                 error.response?.data?.message ||
-                "Login failed. Please try again."
+                "Invalid email or password. Please try again."
             );
+
         } finally {
             setLoading(false);
         }
@@ -106,7 +127,9 @@ const Login = () => {
                         </div>
 
                         {error && (
-                            <p className="text-sm text-red-500">{error}</p>
+                            <p className="text-sm text-red-500">
+                                {error}
+                            </p>
                         )}
 
                         <button
@@ -122,7 +145,10 @@ const Login = () => {
                     <p className="text-sm text-center text-gray-500 mt-6">
                         Don't have an account?
 
-                        <Link to="/register" className="text-blue-600 font-semibold ml-1">
+                        <Link
+                            to="/register"
+                            className="text-blue-600 font-semibold ml-1"
+                        >
                             Sign Up
                         </Link>
                     </p>

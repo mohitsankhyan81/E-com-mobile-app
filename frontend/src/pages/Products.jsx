@@ -36,7 +36,7 @@ const Products = () => {
             setAddingProduct(product._id);
 
             const response = await axios.post(
-                "http://localhost:3000/api/cart/add",
+                "https://e-com-mobile-app.onrender.com/api/cart/add",
                 {
                     productId: product._id,
                     quantity: 1
