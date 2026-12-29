@@ -19,7 +19,7 @@ const Adminlogin = () => {
 
         try {
             await axios.post(
-                "https://e-com-mobile-app.onrender.com/api/admin/login",
+                "http://localhost:3000/api/admin/login",
                 { email, password },
                 { withCredentials: true }
             );

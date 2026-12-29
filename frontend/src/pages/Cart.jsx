@@ -18,7 +18,7 @@ const Cart = () => {
     const fetchCart = useCallback(async () => {
         try {
             const response = await axios.get(
-                "https://e-com-mobile-app.onrender.com/api/cart",
+                "http://localhost:3000/api/cart",
                 { withCredentials: true }
             );
 
@@ -57,7 +57,7 @@ const Cart = () => {
             setupdating(productId);
 
             const response = await axios.put(
-                "https://e-com-mobile-app.onrender.com/api/cart/update",
+                "http://localhost:3000/api/cart/update",
                 { productId, quantity },
                 { withCredentials: true }
             );
@@ -77,7 +77,7 @@ const Cart = () => {
             setupdating(productId);
 
             const response = await axios.delete(
-                `https://e-com-mobile-app.onrender.com/api/cart/remove/${productId}`,
+                `http://localhost:3000/api/cart/remove/${productId}`,
                 { withCredentials: true }
             );
 

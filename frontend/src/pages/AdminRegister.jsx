@@ -18,7 +18,7 @@ const AdminRegister = () => {
 
         try {
             const { data } = await axios.post(
-                "https://e-com-mobile-app.onrender.com/api/admin/register",
+                "http://localhost:3000/api/admin/register",
                 { name, email, password },
                 { withCredentials: true }
             );

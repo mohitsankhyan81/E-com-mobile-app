@@ -17,7 +17,7 @@ const AdminCreateNotification = () => {
 
         try {
             const { data } = await axios.post(
-                "https://e-com-mobile-app.onrender.com/api/notify/createNotifaction",
+                "http://localhost:3000/api/notify/createNotifaction",
                 { notificationTitle, notification_Descreption },
                 { withCredentials: true }
             )

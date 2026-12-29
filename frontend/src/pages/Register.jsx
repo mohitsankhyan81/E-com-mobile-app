@@ -39,7 +39,7 @@ const Register = () => {
 
         try {
             const { data } = await axios.post(
-                "https://e-com-mobile-app.onrender.com/api/user/register",
+                "http://localhost:3000/api/user/register",
                 { name, email, password },
                 { withCredentials: true }
             )

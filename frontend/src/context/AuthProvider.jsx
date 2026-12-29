@@ -24,7 +24,7 @@ const AuthProvider = ({ children }) => {
     const fetchdata = async () => {
         try {
             const { data } = await axios.get(
-                "https://e-com-mobile-app.onrender.com/api/admin/getadminprofile",
+                "http://localhost:3000/api/admin/getadminprofile",
                 { withCredentials: true }
             );
 
@@ -48,7 +48,7 @@ const AuthProvider = ({ children }) => {
     const fetchuserdata = async () => {
         try {
             const { data } = await axios.get(
-                "https://e-com-mobile-app.onrender.com/api/user/getmyprofile",
+                "http://localhost:3000/api/user/getmyprofile",
                 { withCredentials: true }
             );
 
@@ -121,7 +121,7 @@ const AuthProvider = ({ children }) => {
         const fetchproducts = async () => {
             try {
                 const { data } = await axios.get(
-                    "https://e-com-mobile-app.onrender.com/api/admin/fetchproductdata",
+                    "http://localhost:3000/api/admin/fetchproductdata",
                     { withCredentials: true }
                 );
 
@@ -137,7 +137,7 @@ const AuthProvider = ({ children }) => {
         const fetchnotifications = async () => {
             try {
                 const { data } = await axios.get(
-                    "https://e-com-mobile-app.onrender.com/api/notify/getallnotification",
+                    "http://localhost:3000/api/notify/getallnotification",
                     { withCredentials: true }
                 );
 

@@ -11,7 +11,7 @@ const Navbar = () => {
   const fetchCart = async () => {
     try {
       const response = await axios.get(
-        "https://e-com-mobile-app.onrender.com/api/cart",
+        "http://localhost:3000/api/cart",
         { withCredentials: true }
       )
 

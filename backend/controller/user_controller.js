@@ -146,7 +146,7 @@ export const logout = async (req, res) => {
 
 export const getmyprofile=async(req,res)=>{
     try{
-        const user=req.user;
+        const user=req.user
         return res.status(200).json({message:"Get the user Profile",user:user})
     }
     catch(error){
